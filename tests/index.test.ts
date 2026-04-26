@@ -1,5 +1,5 @@
 import { expect, test, describe } from 'vitest'
-import {readFile} from 'node:fs/promises'
+import {readFile, writeFile} from 'node:fs/promises'
 import { vecty } from '../src'
 import path from 'path'
 
@@ -27,7 +27,13 @@ describe('vecty parser', () => {
   test('shoud parse a complex svg with expressions', async () => {
     const svg = await readFile(path.join(__dirname, '../mocks/svg-2.svg'), 'utf8')
     const vectied = vecty(svg)
-    console.log(JSON.stringify(vectied, null, 2))
     expect(vectied).toBeDefined()
+  })
+
+  test('shoud parse a complex svg with expressions and build it', async () => {
+    const svg = await readFile(path.join(__dirname, '../mocks/svg-2.svg'), 'utf8')
+    const vectied = vecty(svg)
+    await writeFile(path.join(__dirname, 'output/svg-2.vectied.svg'), vectied)
+    expect(vectied).includes('<svg')
   })
 })
