@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="deepSpace" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="60%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+
+    <filter id="alienMetal" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="5" result="noise"/>
+      <feConvolveMatrix order="3" kernelMatrix="1 0 -1  2 0 -2  1 0 -1" in="noise" result="emboss"/>
+      <feSpecularLighting in="emboss" surfaceScale="12" specularConstant="2.5" specularExponent="30" lighting-color="#818cf8" result="light">
+        <fePointLight x="400" y="100" z="400"/>
+      </feSpecularLighting>
+      <feComposite in="light" in2="SourceGraphic" operator="in" result="litShape"/>
+      <feMerge>
+        <feMergeNode in="litShape"/>
+        <feMergeNode in="SourceGraphic" opacity="0.4"/>
+      </feMerge>
+    </filter>
+
+    <filter id="acidWarp" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="turbulence" baseFrequency="0.01 0.08" numOctaves="3" result="warpMap"/>
+      <feDisplacementMap in="SourceGraphic" in2="warpMap" scale="45" xChannelSelector="R" yChannelSelector="B" result="warped"/>
+      <feMorphology operator="erode" radius="0.5" in="warped" result="eroded"/>
+      <feColorMatrix type="hueRotate" values="180" in="eroded"/>
+    </filter>
+
+    <pattern id="techGrid" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+      <path d="M20 20 h 40 v 40 h -40 z M50 20 h 10 v 60 h -10 z M20 60 h 40 v 10 h -40 z" fill="none" stroke="#0ea5e9" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="40" cy="40" r="4" fill="#f43f5e"/>
+      <circle cx="70" cy="70" r="3" fill="#8b5cf6"/>
+      <path d="M40 40 L 70 70" stroke="#f472b6" stroke-width="1" stroke-dasharray="3, 3"/>
+    </pattern>
+
+    <mask id="hexMask">
+      <path d="M 400 50 L 703.1 225 L 703.1 575 L 400 750 L 96.9 575 L 96.9 225 Z" fill="#ffffff" />
+    </mask>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#deepSpace)" />
+
+  <rect width="800" height="800" fill="url(#techGrid)" opacity="0.6" filter="url(#acidWarp)" mask="url(#hexMask)" />
+
+  <path d="M 400 150 L 616.5 275 L 616.5 525 L 400 650 L 183.5 525 L 183.5 275 Z M 400 250 L 529.9 325 L 529.9 475 L 400 550 L 270.1 475 L 270.1 325 Z" fill="#3b0764" filter="url(#alienMetal)" />
+
+  <g transform="translate(400, 400) scale(1.6)" fill="none" stroke="#14b8a6" stroke-width="1.2" opacity="0.85">
+    <path d="M 0 -110 C 120 -110 180 0 0 110 C -180 0 -120 -110 0 -110 Z" transform="rotate(0)"/>
+    <path d="M 0 -110 C 120 -110 180 0 0 110 C -180 0 -120 -110 0 -110 Z" transform="rotate(30)"/>
+    <path d="M 0 -110 C 120 -110 180 0 0 110 C -180 0 -120 -110 0 -110 Z" transform="rotate(60)"/>
+    <path d="M 0 -110 C 120 -110 180 0 0 110 C -180 0 -120 -110 0 -110 Z" transform="rotate(90)"/>
+    <path d="M 0 -110 C 120 -110 180 0 0 110 C -180 0 -120 -110 0 -110 Z" transform="rotate(120)"/>
+    <path d="M 0 -110 C 120 -110 180 0 0 110 C -180 0 -120 -110 0 -110 Z" transform="rotate(150)"/>
+  </g>
+
+  <circle cx="400" cy="400" r="90" fill="#f59e0b" opacity="0.15" />
+  <circle cx="400" cy="400" r="65" fill="#fbbf24" filter="url(#acidWarp)"/>
+  <path d="M 400 370 L 425 415 L 375 415 Z" fill="#ffffff" transform="rotate(180 400 400)" />
+  <path d="M 400 430 L 425 385 L 375 385 Z" fill="#ffffff" transform="rotate(180 400 400)" />
+
+  <text x="400" y="780" font-family="'Courier New', Courier, monospace" font-size="28" font-weight="900" fill="#38bdf8" text-anchor="middle" letter-spacing="12" filter="url(#acidWarp)">TOPOLOGÍA_RAW</text>
+</svg>
