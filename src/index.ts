@@ -1,3 +1,5 @@
-export function fn() {
-  return 'Hello, tsdown!'
+import { xmlParser } from '@utils/parser'
+
+export function vecty(svg: string) {
+  return xmlParser(svg)
 }
