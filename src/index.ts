@@ -1,5 +1,6 @@
 import { xmlParser } from '@utils/parser'
 
 export function vecty(svg: string) {
-  return xmlParser(svg)
+  const parse = xmlParser(svg)
+  return parse
 }

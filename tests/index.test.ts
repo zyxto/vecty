@@ -15,7 +15,6 @@ describe('vecty parser', () => {
 <circle cx="50" cy="50" r="50" fill="blue" />
 </svg>`
     const [vectied] = vecty(svg)
-    console.log(JSON.stringify(vectied, null, 2))
     expect(vectied).toBeDefined()
   })
 
@@ -28,6 +27,7 @@ describe('vecty parser', () => {
   test('shoud parse a complex svg with expressions', async () => {
     const svg = await readFile(path.join(__dirname, '../mocks/svg-2.svg'), 'utf8')
     const vectied = vecty(svg)
+    console.log(JSON.stringify(vectied, null, 2))
     expect(vectied).toBeDefined()
   })
 })
