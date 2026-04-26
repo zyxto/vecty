@@ -24,4 +24,10 @@ describe('vecty parser', () => {
     const vectied = vecty(svg)
     expect(vectied).toBeDefined()
   })
+
+  test('shoud parse a complex svg with expressions', async () => {
+    const svg = await readFile(path.join(__dirname, '../mocks/svg-2.svg'), 'utf8')
+    const vectied = vecty(svg)
+    expect(vectied).toBeDefined()
+  })
 })

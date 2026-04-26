@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <vecty:vars>
+    <var type="text" name="title" value="TOPOLOGÍA_RAW" />
+    <var type="expression" name="primaryColor" value="() => '#' + (0x18ec67).toString(16)" />
+  </vecty:vars>
+  <rect x="0" y="0" width="100" height="100" fill="expr:(primaryColor)" />
+</svg>
