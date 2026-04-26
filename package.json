@@ -35,5 +35,8 @@
     "tsdown": "0.21.7",
     "typescript": "6.0.2",
     "vitest": "4.1.2"
+  },
+  "dependencies": {
+    "fast-xml-parser": "5.7.2"
   }
 }
